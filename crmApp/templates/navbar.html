@@ -10,6 +10,9 @@
       </div>
       {% if user.is_authenticated %}
       <div class="navbar-nav">
+        <a class="nav-link active" aria-current="page" href="{% url 'add_record' %}">Add Record</a>
+      </div>
+      <div class="navbar-nav">
         <a class="nav-link active" aria-current="page" href="{% url 'logout' %}">Logout</a>
       </div>
       {% else %}

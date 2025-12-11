@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1> Records </h1>
+
+<div class="container justify-content-center align-items-center">
+
+  <div class="row">
+
+    <div class="col-md-3"></div>
+
+  <div class="col-md-6">
+
+  <div class="card border-primary mb-3">
+  <div class="card-header"><strong> {{ record.first_name }} {{ record.last_name }} </strong></div>
+  <div class="card-body text-primary">
+    <p class="card-text">ID : {{ record.id }}</p>
+    <p class="card-text">Email : {{ record.email }}</p>
+    <p class="card-text">Phone : {{ record.phone }}</p>
+    <p class="card-text">Address : {{ record.address }}</p>
+    <p class="card-text">City : {{ record.city }}</p>
+    <p class="card-text">State : {{ record.state }}</p>
+    <p class="card-text">ZIP code : {{ record.zipcode }}</p>
+    <p class="card-text">Time created : {{ record.created_at }}</p>
+    
+    </div>
+    </div>
+
+    <a href="{% url 'home' %}"> <button type="button" class="btn btn-secondary">Go Back</button> </a>
+    <a href="{% url 'delete_record' record.id %}"><button type="button" class="btn btn-danger">Delete</button> </a>
+    <a href="{% url 'update_record' record.id %}"><button type="button" class="btn btn-warning">Update</button> </a>
+
+    </div>
+
+
+    <div class="col-md-3"></div>
+
+
+    </div>
+
+
+    
+
+    </div>
+
+
+{% endblock %}

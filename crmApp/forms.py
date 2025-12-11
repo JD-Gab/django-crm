@@ -1,6 +1,7 @@
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 from django import forms
+from .models import Record
 
 
 class SignUpForm(UserCreationForm):
@@ -9,7 +10,7 @@ class SignUpForm(UserCreationForm):
     last_name = forms.CharField(label="", max_length="100", widget=forms.TextInput(attrs={'class':'form-control','placeholder':'Last name'}))
     
     class Meta:
-        mode = User
+        model = User
         fields = ('username', 'first_name','last_name','email','password1','password2')
 
     def __init__(self, *args, **kwargs):
@@ -29,4 +30,20 @@ class SignUpForm(UserCreationForm):
         self.fields['password2'].widget.attrs['placeholder'] = 'Confirm Password'
         self.fields['password2'].label = ''
         self.fields['password2'].help_text = '<span class="form-text text-muted"><small>Enter the same password as before, for verification.</small></span>'
+
+
+
+class AddRecordForm(forms.ModelForm):
+    first_name = forms.CharField(label="First Name", max_length=100, required=True, widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'First Name'})) 
+    last_name = forms.CharField(label="Last Name", max_length=100, required=True, widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Last Name'})) 
+    email = forms.CharField(label="Email", max_length=100, required=True, widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Email'})) 
+    phone = forms.CharField(label="Phone", max_length=100, required=True, widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'phone'})) 
+    address = forms.CharField(label="Address", max_length=100, required=True, widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Address'})) 
+    city = forms.CharField(label="City", max_length=100, required=True, widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'City'})) 
+    state = forms.CharField(label="State", max_length=100, required=True, widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'State'})) 
+    zipcode = forms.CharField(label="ZIP code", max_length=100, required=True, widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Zip code'})) 
+
+    class Meta:
+        model = Record
+        exclude = ("user",)
 
